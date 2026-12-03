@@ -36,6 +36,23 @@ Use `data/processed/cleaned.csv` as the input for the analysis notebook. Run `no
 
 Run [the analysis notebook](notebooks/dataAnalysis.ipynb) to see the magnitude–depth scatterplot, Pearson correlation, and magnitude histogram.
 
+## Locations and the 2015 Gorkha earthquake
+
+Notebook: [locations_and_gorkha.ipynb](notebooks/locations_and_gorkha.ipynb). It covers research questions 2 (where do earthquakes happen, and where are the strongest) and 5 (how did activity change after the 2015 Gorkha earthquake).
+
+What it shows:
+- A map of all 1,422 earthquakes, sized by magnitude and colored by country (Nepal 995, China/Tibet 331, India 96), with the Gorkha epicenter marked.
+- A density map of where earthquakes cluster, a table of the 10 strongest earthquakes, and counts by country.
+- Earthquakes per month from 2010 to 2020 around 25 April 2015, and the number per day for the first 90 days after the main shock.
+- A before/after comparison using equal 5-year windows at magnitude 4.5 and above: 41 events before and 120 after, with an average magnitude of 4.83 in both.
+
+Choices made:
+- The country comes from the text in the `place` column ("Nepal", "India", or "China", "Tibet" or "Xizang"). A `NEPAL_ONLY` switch at the top of the notebook keeps only events labeled Nepal.
+- Only magnitude 4.5 and above is used for the before/after comparison, because the catalog is sparse for older, smaller earthquakes.
+- The main shock day (2015-04-25) is left out of both windows.
+
+To run it, open the notebook and choose Run All. It reads `data/processed/cleaned.csv`.
+
 | Field | Purpose |
 | --- | --- |
 | `id` | Identify events and detect duplicate records. |
